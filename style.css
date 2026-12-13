@@ -145,6 +145,13 @@ svg {
   transform: translateY(0);
 }
 
+.knop-tweede {
+  background: transparent;
+  color: var(--wit);
+  border: 2px solid var(--limoen);
+  padding: 10px 20px;
+}
+
 /* Hero */
 .hero {
   padding-block: 48px 72px;
@@ -171,6 +178,7 @@ svg {
 .wm-t {
   position: relative;
   display: inline-block;
+  font-size: 1em;
   color: var(--limoen);
 }
 
@@ -219,6 +227,16 @@ svg {
   margin-top: 20px;
   font-size: 0.9375rem;
   color: var(--lijn);
+}
+
+@media (max-width: 600px) {
+  .woordmerk {
+    font-size: clamp(2.75rem, 14.4vw, 3.6rem);
+  }
+
+  .briefje-hangend {
+    width: 72px;
+  }
 }
 
 @media (min-width: 900px) {
