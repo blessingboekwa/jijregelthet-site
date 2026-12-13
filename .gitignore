@@ -1,0 +1,16 @@
+# Lokale media en opnames
+Videos/
+*.mp4
+*.mov
+
+# Claude Code en lokale instellingen
+.claude/
+*.local.json
+
+# Geheimen
+.env
+.env.*
+
+# Systeembestanden
+Thumbs.db
+.DS_Store
