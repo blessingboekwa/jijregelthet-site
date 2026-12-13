@@ -1,0 +1,189 @@
+/* Jij regelt 't – jijregelthet.nl */
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("fonts/SpaceGrotesk-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("fonts/SpaceGrotesk-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --blauw: #0E2A47;
+  --limoen: #C6F432;
+  --wit: #FFFFFF;
+  --licht: #F3F5F7;
+  --lijn: #C9D3DE;
+  --font: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pad: 20px;
+  --max: 1080px;
+  --radius: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--blauw);
+  color: var(--wit);
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+svg {
+  display: block;
+}
+
+.wrap {
+  max-width: calc(var(--max) + 2 * var(--pad));
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip-link */
+.skip {
+  position: absolute;
+  left: var(--pad);
+  top: -100px;
+  z-index: 10;
+  padding: 10px 16px;
+  background: var(--limoen);
+  color: var(--blauw);
+  font-weight: 700;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+/* Focus: limoen op donker, donkerblauw op licht */
+:focus-visible {
+  outline: 3px solid var(--limoen);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.licht :focus-visible {
+  outline-color: var(--blauw);
+}
+
+/* Knoppen */
+.knop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 22px;
+  background: var(--limoen);
+  color: var(--blauw);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  border-radius: 12px;
+  transition: transform 0.15s ease;
+}
+
+.knop:hover {
+  transform: translateY(-1px);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.knop:active {
+  transform: translateY(0);
+}
+
+/* Secties */
+.sectie {
+  padding-block: 64px;
+}
+
+.licht {
+  background: var(--licht);
+  color: var(--blauw);
+}
+
+.sectie h2 {
+  font-size: 1.875rem;
+  margin-bottom: 28px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --pad: 32px;
+  }
+
+  body {
+    font-size: 1.125rem;
+  }
+
+  .sectie {
+    padding-block: 96px;
+  }
+
+  .sectie h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
