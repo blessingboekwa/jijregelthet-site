@@ -145,6 +145,109 @@ svg {
   transform: translateY(0);
 }
 
+/* Hero */
+.hero {
+  padding-block: 48px 72px;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  gap: 40px;
+}
+
+.woordmerk {
+  font-weight: 700;
+  font-size: clamp(4.5rem, 24vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.45em;
+}
+
+.wm-regel {
+  display: block;
+}
+
+.wm-t {
+  position: relative;
+  display: inline-block;
+  color: var(--limoen);
+}
+
+.wm-tekst {
+  position: relative;
+  z-index: 1;
+}
+
+.briefje-hangend {
+  position: absolute;
+  z-index: 0;
+  left: 0.4em;
+  top: 0.15em;
+  width: 120px;
+  height: auto;
+  transform: rotate(22deg);
+  transform-origin: 50% 20%;
+  animation: zwaai 0.9s ease-in-out 0.3s 1 both;
+}
+
+@keyframes zwaai {
+  0% { transform: rotate(22deg); }
+  30% { transform: rotate(30deg); }
+  60% { transform: rotate(16deg); }
+  85% { transform: rotate(25deg); }
+  100% { transform: rotate(22deg); }
+}
+
+.hero h1 {
+  font-size: 1.875rem;
+  margin-bottom: 16px;
+}
+
+.intro {
+  max-width: 36em;
+}
+
+.knoppen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.klein {
+  margin-top: 20px;
+  font-size: 0.9375rem;
+  color: var(--lijn);
+}
+
+@media (min-width: 900px) {
+  .hero {
+    padding-block: 96px 120px;
+  }
+
+  .hero-grid {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 96px;
+  }
+
+  .woordmerk {
+    font-size: 9.5rem;
+    margin-bottom: 0.35em;
+    padding-right: 0.9em;
+  }
+
+  .briefje-hangend {
+    width: 176px;
+  }
+
+  .hero h1 {
+    font-size: 2.75rem;
+    margin-bottom: 20px;
+  }
+}
+
 /* Secties */
 .sectie {
   padding-block: 64px;
