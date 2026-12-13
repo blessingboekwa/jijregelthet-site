@@ -317,8 +317,8 @@ svg {
 }
 
 /* Wie bouwt dit */
-.smal {
-  max-width: calc(720px + 2 * var(--pad));
+.smal > * {
+  max-width: 720px;
 }
 
 .groot {
@@ -366,6 +366,84 @@ svg {
   .sectie h2 {
     font-size: 2.5rem;
     margin-bottom: 40px;
+  }
+}
+
+/* Denk mee */
+.denk-mee {
+  display: grid;
+  gap: 24px;
+}
+
+.briefje-staand {
+  width: 160px;
+  height: auto;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid rgba(201, 211, 222, 0.25);
+  padding-block: 40px 48px;
+  font-size: 0.9375rem;
+}
+
+.footer-boven {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.footer-boven a {
+  text-underline-offset: 3px;
+}
+
+.sociaal {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+}
+
+.sociaal a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(201, 211, 222, 0.4);
+  border-radius: 12px;
+  color: var(--wit);
+}
+
+.sociaal a:hover {
+  border-color: var(--limoen);
+  color: var(--limoen);
+}
+
+.sociaal svg {
+  width: 24px;
+  height: 24px;
+}
+
+.footer-onder {
+  display: grid;
+  gap: 4px;
+  color: var(--lijn);
+}
+
+@media (min-width: 768px) {
+  .denk-mee {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 64px;
+  }
+
+  .briefje-staand {
+    width: 240px;
   }
 }
 
