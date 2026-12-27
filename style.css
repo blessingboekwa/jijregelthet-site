@@ -1,18 +1,16 @@
 /* Jij regelt 't – jijregelthet.nl */
 
 @font-face {
-  font-family: "Space Grotesk";
-  src: url("fonts/SpaceGrotesk-Regular.woff2") format("woff2");
+  font-family: "Outfit";
+  src: url("fonts/Outfit-Regular.ttf") format("truetype");
   font-weight: 400;
-  font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Space Grotesk";
-  src: url("fonts/SpaceGrotesk-Bold.woff2") format("woff2");
+  font-family: "Outfit";
+  src: url("fonts/Outfit-Bold.ttf") format("truetype");
   font-weight: 700;
-  font-style: normal;
   font-display: swap;
 }
 
@@ -22,10 +20,10 @@
   --wit: #FFFFFF;
   --licht: #F3F5F7;
   --lijn: #C9D3DE;
-  --font: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
   --pad: 20px;
   --max: 1080px;
-  --radius: 14px;
+  --radius: 28px;
 }
 
 *,
@@ -471,5 +469,274 @@ svg {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* Moderner: zachte gloed, ronde knoppen, kaarten met diepte */
+.hero {
+  background:
+    radial-gradient(60% 70% at 85% 0%, rgba(198, 244, 50, 0.16), transparent 70%),
+    radial-gradient(60% 80% at 0% 100%, rgba(90, 169, 240, 0.22), transparent 70%);
+}
+
+.knop {
+  border-radius: 999px;
+}
+
+.sociaal a {
+  border-radius: 50%;
+}
+
+.kaart {
+  box-shadow: 0 12px 32px rgba(14, 42, 71, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kaart:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(14, 42, 71, 0.14);
+}
+
+.kaart .icoon {
+  width: 56px;
+  height: 56px;
+  padding: 11px;
+  border-radius: 18px;
+  background: var(--limoen);
+}
+
+/* Onderwerpen */
+.themas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.thema {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(201, 211, 222, 0.18);
+  border-radius: 22px;
+  padding: 18px 16px;
+}
+
+.thema-icoon {
+  display: inline-flex;
+  padding: 10px;
+  margin-bottom: 14px;
+  border-radius: 16px;
+  color: var(--blauw);
+}
+
+.thema-icoon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.thema h3 {
+  font-size: 1.1875rem;
+  margin-bottom: 4px;
+}
+
+.thema p {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--lijn);
+}
+
+.t-overheid .thema-icoon { background: #7BE3C8; }
+.t-zorg .thema-icoon { background: #FF9FB2; }
+.t-geld .thema-icoon { background: #C6F432; }
+.t-studie .thema-icoon { background: #8CC8FF; }
+.t-wonen .thema-icoon { background: #FFC65C; }
+.t-werk .thema-icoon { background: #C3A6FF; }
+.t-vervoer .thema-icoon { background: #FFB088; }
+.t-schulden .thema-icoon { background: #F2D45C; }
+.t-veilig .thema-icoon { background: #9FD8FF; }
+.t-mentaal .thema-icoon { background: #F3B8E8; }
+
+@media (min-width: 900px) {
+  .themas {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+}
+
+/* Zelf instellen */
+.demo {
+  --merk: #0E2A47;
+  --punt: #C6F432;
+  --scherm: #EAF0F6;
+  --op: #0E2A47;
+  display: grid;
+  gap: 32px;
+}
+
+.demo:has(#k-paars:checked) { --merk: #3D2066; --punt: #FFC2E2; --scherm: #F3EDFA; --op: #3D2066; }
+.demo:has(#k-groen:checked) { --merk: #0F4C45; --punt: #FFD166; --scherm: #E9F4F1; --op: #0F4C45; }
+.demo:has(#k-zwart:checked) { --merk: #1C1C1E; --punt: #FF8A5B; --scherm: #F1F1F3; --op: #1C1C1E; }
+.demo:has(#s-donker:checked) { --scherm: var(--merk); --op: #FFFFFF; }
+
+.demo h2 {
+  margin-bottom: 8px;
+}
+
+.demo fieldset {
+  border: 0;
+  margin: 24px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.demo legend {
+  font-weight: 700;
+  margin-bottom: 10px;
+  padding: 0;
+}
+
+.demo label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  background: var(--wit);
+  border: 2px solid var(--lijn);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.demo input:checked + label {
+  border-color: var(--blauw);
+  background: var(--blauw);
+  color: var(--wit);
+}
+
+.demo input:focus-visible + label {
+  outline: 3px solid var(--blauw);
+  outline-offset: 3px;
+}
+
+.stip::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--wit);
+}
+
+.s-blauw::before { background: #0E2A47; }
+.s-paars::before { background: #3D2066; }
+.s-groen::before { background: #0F4C45; }
+.s-zwart::before { background: #1C1C1E; }
+
+.toestel {
+  justify-self: center;
+  width: 300px;
+  max-width: 100%;
+  padding: 36px 24px 28px;
+  border: 10px solid #06121F;
+  border-radius: 48px;
+  background: var(--scherm);
+  color: var(--op);
+  box-shadow: 0 30px 60px rgba(6, 18, 31, 0.3);
+  transition: background-color 0.3s ease;
+}
+
+.rondje {
+  aspect-ratio: 1;
+  display: grid;
+  align-content: center;
+  padding: 20px;
+  border-radius: 50%;
+  background: var(--merk);
+  transition: background-color 0.3s ease;
+}
+
+.punt {
+  fill: var(--punt);
+}
+
+.demo [class^="a-"] { display: none; }
+.demo:has(#d-pet:checked) .a-pet,
+.demo:has(#d-strik:checked) .a-strik,
+.demo:has(#d-koptelefoon:checked) .a-koptelefoon,
+.demo:has(#d-bril:checked) .a-bril { display: inline; }
+
+.voorbeeld {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 1.375rem;
+}
+
+.balk {
+  display: block;
+  height: 14px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: rgba(127, 140, 160, 0.3);
+  overflow: hidden;
+}
+
+.balk span {
+  display: block;
+  width: 70%;
+  height: 100%;
+  background: var(--punt);
+  border: 1px solid rgba(14, 42, 71, 0.25);
+  border-radius: 999px;
+}
+
+@media (min-width: 768px) {
+  .demo {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 64px;
+  }
+}
+
+/* Op de telefoon staat het voorbeeld boven de knoppen, zodat je het ziet veranderen */
+.demo {
+  grid-template-areas: "kop" "toestel" "keuzes";
+}
+
+.demo-kop { grid-area: kop; }
+.toestel { grid-area: toestel; }
+.demo-keuzes { grid-area: keuzes; }
+.demo fieldset:first-child { margin-top: 0; }
+
+@media (max-width: 767px) {
+  .toestel {
+    width: 220px;
+    padding: 24px 18px 20px;
+  }
+}
+
+@media (min-width: 768px) {
+  .demo {
+    grid-template-areas: "kop toestel" "keuzes toestel";
+    row-gap: 24px;
+  }
+}
+
+/* Outfit is smaller dan de vorige letter: Briefje hangt na de punt, met beide ogen vrij */
+.briefje-hangend {
+  left: 100%;
+  margin-left: -16px;
+}
+
+@media (max-width: 600px) {
+  .briefje-hangend {
+    margin-left: -10px;
+  }
+}
+
+@media (min-width: 900px) {
+  .briefje-hangend {
+    margin-left: -26px;
   }
 }

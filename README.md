@@ -14,7 +14,7 @@ Open daarna http://localhost:8000.
 
 - `index.html`: de pagina, met de mascotte Briefje als inline SVG
 - `style.css`: opmaak, mobiel eerst
-- `fonts/`: Space Grotesk 400 en 700, zelf gehost (SIL Open Font License, zie `fonts/OFL.txt`)
+- `fonts/`: Outfit 400 en 700 (dezelfde letter als in de app), zelf gehost (SIL Open Font License, zie `fonts/OFL.txt`)
 - `favicon.svg`, `apple-touch-icon.png`, `og-image.png`
 - `CNAME`: eigen domein voor GitHub Pages
 
