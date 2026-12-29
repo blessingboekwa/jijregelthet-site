@@ -740,3 +740,9 @@ svg {
     margin-left: -26px;
   }
 }
+
+/* Losse tekstpagina (privacy) */
+.tekstpagina { max-width: 680px; padding-top: 32px; padding-bottom: 48px; }
+.tekstpagina h2 { margin: 32px 0 8px; font-size: 1.25rem; }
+.tekstpagina p { margin-top: 8px; }
+.tekstpagina a, .footer-onder a { color: var(--limoen); }
